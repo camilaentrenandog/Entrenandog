@@ -131,7 +131,7 @@
     legal: {
       signature: "Camila López Bennett",
       profession: "Médica veterinaria · Conducta y convivencia canina",
-      headline: "Aviso legal. LOS RESULTADOS NO ESTÁN GARANTIZADOS.",
+      headline: "Aviso legal. LOS RESULTADOS DE LOS CURSOS POR SÍ SOLOS NO ESTÁN GARANTIZADOS.",
       text: "En Entrenandog te enseño a comprender a tu perro. Cada perro es distinto —su genética, su historia, su salud y su entorno influyen en cómo responde—, así que los resultados varían y no puedo garantizarte los mismos que obtuvo otra persona. Mis cursos y la comunidad te entregan la base para observar y comprender al tuyo; el diagnóstico y el plan de tu caso los trabajamos juntos en el acompañamiento individual, que se contrata aparte. Aplica las herramientas de forma gradual y adaptadas a las posibilidades de tu perro: cualquier señal de dolor o malestar necesita una evaluación presencial antes de trabajar la conducta.",
       copyright: "© 2026 Entrenandog · Todos los derechos reservados"
     },
