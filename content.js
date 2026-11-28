@@ -1,5 +1,5 @@
 /* Fuente de textos revisable. Esta versión es local: no realiza compras ni reservas. */
-window.ENTRENANDOG_CONFIG = Object.freeze({ reviewMode: true, skoolUrl: "" });
+window.ENTRENANDOG_CONFIG = Object.freeze({ reviewMode: false, skoolUrl: "" });
 window.ENTRENANDOG_CONTENT = {
   brand: "entrenandog", program: "Lectura Canina Aplicada",
   review: "Versión de trabajo · Diseño y contenido para revisar",
