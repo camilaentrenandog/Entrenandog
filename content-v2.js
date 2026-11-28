@@ -128,6 +128,13 @@
         { question: "¿Estás cansado de que todo el mundo opine sobre cómo educas a tu perro?", answer: "Llegaste al lugar correcto." }
       ]
     },
+    legal: {
+      signature: "Camila López Bennett",
+      profession: "Médica veterinaria · Conducta y convivencia canina",
+      headline: "Aviso legal. LOS RESULTADOS NO ESTÁN GARANTIZADOS.",
+      text: "Entrenandog ofrece formación y educación para tutores, lo que no constituye un diagnóstico veterinario ni un tratamiento de conducta individual. Cada perro es distinto: su genética, su historia, su salud y su entorno influyen en cómo responde, de modo que los resultados varían y no se garantiza que obtengas los mismos que otras personas. Los cursos y la comunidad no sustituyen la atención individual de un profesional. Si observas cambios de conducta, signos de dolor o malestar, consulta a tu médico veterinario. Las herramientas que aprendas deben aplicarse de forma gradual y adaptada a las posibilidades de tu perro.",
+      copyright: "© 2026 Entrenandog · Todos los derechos reservados"
+    },
     method: {
       title: "¿Cómo funciona el",
       accent: "Método Kala?",

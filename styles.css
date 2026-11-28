@@ -947,6 +947,45 @@ button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .offer-card h3{font-size:2rem;color:var(--green);margin-bottom:32px}
 .offer-card .ticks{gap:20px}
 .offer-card .button{width:100%;margin-top:32px}
+.legal-footer {
+  padding-block: clamp(32px, 4vw, 56px);
+  background: var(--forest);
+  color: var(--cream);
+  text-align: center;
+}
+.legal-footer > .container { max-width: 1000px; }
+.legal-signature {
+  font-family: var(--heading);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.legal-profession {
+  margin-top: 4px;
+  font-size: .9375rem;
+  line-height: 1.4;
+  opacity: .82;
+}
+.legal-text {
+  margin-top: clamp(20px, 2.4vw, 28px);
+  font-size: clamp(.8125rem, 1vw, .875rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+  opacity: .88;
+}
+.legal-text strong { font-weight: 800; opacity: 1; }
+.legal-copyright {
+  margin-top: clamp(16px, 2vw, 24px);
+  padding-top: clamp(14px, 1.8vw, 20px);
+  border-top: 1px solid rgba(255, 247, 230, .2);
+  font-size: .8125rem;
+  line-height: 1.4;
+  opacity: .72;
+}
+@media (max-width: 760px) {
+  .legal-footer { padding-block: 28px; text-align: left; }
+  .legal-text { font-size: .8125rem; }
+}
 .site-footer{background:var(--cream);color:var(--forest);padding:40px 0}
 .site-footer>.container{display:flex;justify-content:space-between;gap:32px}
 .site-footer p{font-size:1rem;margin-top:16px;line-height:1.8}

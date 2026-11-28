@@ -281,6 +281,14 @@
         </div>
       </section>` : ""}
     </main>
+    ${c.legal ? `<footer class="legal-footer">
+      <div class="container">
+        <p class="legal-signature">${e(c.legal.signature)}</p>
+        <p class="legal-profession">${e(c.legal.profession)}</p>
+        <p class="legal-text"><strong>${e(c.legal.headline)}</strong> ${e(c.legal.text)}</p>
+        <p class="legal-copyright">${e(c.legal.copyright)}</p>
+      </div>
+    </footer>` : ""}
     ${c.method ? "" : `<footer class="site-footer"><div class="container"><div><a class="wordmark" href="#inicio">${e(c.brand)}</a><p>${e(c.footer.name)}<br>${e(c.footer.profession)}</p></div><div><p>${e(c.footer.note)}</p><a href="#inicio">${e(c.footer.back)}</a></div></div></footer>`}
     <dialog id="preview-dialog" class="preview-dialog" aria-labelledby="preview-title"><button class="dialog-close" type="button" data-close aria-label="${e(c.close)}">${icon("close")}</button><h2 id="preview-title">${e(c.previewDialog.title)}</h2><p>${e(c.previewDialog.text)}</p><button type="button" class="button" data-close>${e(c.previewDialog.action)}</button></dialog>
     <dialog id="image-dialog" class="image-dialog" aria-labelledby="image-title"><h2 class="sr-only" id="image-title">${e(c.testimonials.dialogTitle)}</h2><button class="dialog-close" type="button" data-close aria-label="${e(c.close)}">${icon("close")}</button><img alt=""></dialog>`;
