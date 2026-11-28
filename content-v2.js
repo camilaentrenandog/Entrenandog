@@ -94,17 +94,15 @@
         }
       ]
     },
+    ctaHint: "Cursos + comunidad + 2 bonos incluidos",
     bonuses: {
       ...original.bonuses,
+      accent: "2 bonos sin costo adicional,",
       list: [
         original.bonuses.list[0],
         {
           ...original.bonuses.list[1],
           text: "Te daré indicaciones personalizadas para que puedas mejorar la rutina y la convivencia con tu perro, con el apoyo de los cursos, la comunidad y las sesiones en vivo."
-        },
-        {
-          ...original.bonuses.list[2],
-          text: "Aprenderás a preparar la casa y la rutina, proponer experiencias graduales y ajustarlas según cómo responde tu cachorro."
         }
       ]
     },
