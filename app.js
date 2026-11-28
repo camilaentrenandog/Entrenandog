@@ -342,7 +342,7 @@
   const enroll = () => {
     if (!config.reviewMode && config.skoolUrl) {
       const target = new URL(config.skoolUrl);
-      if (target.protocol === "https:" && (target.hostname === "skool.com" || target.hostname.endsWith(".skool.com"))) { window.location.assign(target.href); return; }
+      if (target.protocol === "https:" && (target.hostname === "skool.com" || target.hostname.endsWith(".skool.com"))) { window.open(target.href, "_blank", "noopener,noreferrer"); return; }
     }
     document.getElementById("preview-dialog").showModal();
   };
