@@ -29,7 +29,13 @@
       kicker: "Para tutores de perros con problemas de conducta",
       title: "Cómo comprender mejor a tu perro y saber qué necesita,",
       accent: "para guiarlo sin gritos, tirones ni castigos.",
-      description: "Con el Método Kala te enseño a conocer mejor a tu perro, comprender lo que comunica y entender qué necesita y qué lo motiva. Así podrás acompañarlo y tomar mejores decisiones en la convivencia cotidiana."
+      description: "Con el Método Kala te enseño a conocer mejor a tu perro, comprender lo que comunica y entender qué necesita y qué lo motiva. Así podrás acompañarlo y tomar mejores decisiones en la convivencia cotidiana.",
+      video: {
+        id: "jdKyh3C_drk",
+        label: "Mira cómo funciona el Método Kala",
+        hint: "Mi enfoque y lo que aprenderás en mis cursos",
+        play: "Reproducir el video de presentación"
+      }
     },
     tutor: {
       ...original.tutor,

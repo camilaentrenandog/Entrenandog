@@ -93,7 +93,18 @@
         <div class="hero-backdrop" aria-hidden="true"><img src="assets/camila-kala/kala-bosque.jpeg" width="1200" height="1600" alt=""><img src="assets/camila-kala-retrato.jpeg" width="1280" height="1600" alt=""><img src="assets/camila-kala/camila-kala-abrazo.jpeg" width="720" height="1280" alt=""></div>
         <div class="container hero-content">
           <div class="hero-heading">${kicker(c.hero.kicker)}<h1 id="hero-title">${e(c.hero.title)} <span>${e(c.hero.accent)}</span></h1><p class="hero-description">${e(c.hero.description)}</p></div>
-          <div class="hero-video" role="img" aria-label="${e(c.hero.videoDescription)}"><div class="video-placeholder"><span class="video-play">${icon("play")}</span><p>${e(c.hero.videoLabel)}</p><span>${e(c.hero.videoHint)}</span></div><div class="video-baseline" aria-hidden="true"><span></span></div></div>
+          ${c.hero.video
+            ? `<div class="hero-video">
+                <button class="video-facade" type="button" data-video="${e(c.hero.video.id)}" aria-label="${e(c.hero.video.play)}">
+                  <img class="video-poster" src="https://i.ytimg.com/vi/${e(c.hero.video.id)}/maxresdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+                  <span class="video-facade-body">
+                    <span class="video-play">${icon("play")}</span>
+                    <span class="video-label">${e(c.hero.video.label)}</span>
+                    <span class="video-hint">${e(c.hero.video.hint)}</span>
+                  </span>
+                </button>
+              </div>`
+            : `<div class="hero-video" role="img" aria-label="${e(c.hero.videoDescription)}"><div class="video-placeholder"><span class="video-play">${icon("play")}</span><p>${e(c.hero.videoLabel)}</p><span>${e(c.hero.videoHint)}</span></div><div class="video-baseline" aria-hidden="true"><span></span></div></div>`}
           <div class="hero-cta">${jump()}<p class="cta-hint">${e(c.ctaHint)}</p>${ctaNote()}</div>
         </div>
       </section>
@@ -292,6 +303,17 @@
     ${c.method ? "" : `<footer class="site-footer"><div class="container"><div><a class="wordmark" href="#inicio">${e(c.brand)}</a><p>${e(c.footer.name)}<br>${e(c.footer.profession)}</p></div><div><p>${e(c.footer.note)}</p><a href="#inicio">${e(c.footer.back)}</a></div></div></footer>`}
     <dialog id="preview-dialog" class="preview-dialog" aria-labelledby="preview-title"><button class="dialog-close" type="button" data-close aria-label="${e(c.close)}">${icon("close")}</button><h2 id="preview-title">${e(c.previewDialog.title)}</h2><p>${e(c.previewDialog.text)}</p><button type="button" class="button" data-close>${e(c.previewDialog.action)}</button></dialog>
     <dialog id="image-dialog" class="image-dialog" aria-labelledby="image-title"><h2 class="sr-only" id="image-title">${e(c.testimonials.dialogTitle)}</h2><button class="dialog-close" type="button" data-close aria-label="${e(c.close)}">${icon("close")}</button><img alt=""></dialog>`;
+
+  // El iframe de YouTube se carga solo al hacer clic: el hero no paga su peso al abrir.
+  document.querySelectorAll("[data-video]").forEach(facade => facade.addEventListener("click", () => {
+    const frame = document.createElement("iframe");
+    frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(facade.dataset.video)}?autoplay=1&rel=0`;
+    frame.title = facade.getAttribute("aria-label");
+    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    frame.allowFullscreen = true;
+    frame.loading = "lazy";
+    facade.replaceWith(frame);
+  }));
 
   const menu = document.querySelector(".menu-toggle");
   const nav = document.getElementById("main-nav");
