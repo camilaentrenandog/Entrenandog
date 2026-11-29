@@ -32,6 +32,7 @@
       description: "Con el Método Kala te enseño a conocer mejor a tu perro, comprender lo que comunica y entender qué necesita y qué lo motiva. Así podrás acompañarlo y tomar mejores decisiones en la convivencia cotidiana.",
       video: {
         id: "jdKyh3C_drk",
+        poster: "assets/camila-kala/portada-video-skool.jpg",
         label: "Mira cómo funciona el Método Kala",
         hint: "Mi enfoque y lo que aprenderás en mis cursos",
         play: "Reproducir el video de presentación"

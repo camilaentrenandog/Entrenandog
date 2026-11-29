@@ -96,7 +96,7 @@
           ${c.hero.video
             ? `<div class="hero-video">
                 <button class="video-facade" type="button" data-video="${e(c.hero.video.id)}" aria-label="${e(c.hero.video.play)}">
-                  <img class="video-poster" src="https://i.ytimg.com/vi/${e(c.hero.video.id)}/maxresdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+                  <img class="video-poster" src="${e(c.hero.video.poster || `https://i.ytimg.com/vi/${c.hero.video.id}/maxresdefault.jpg`)}" width="1280" height="720" alt="" loading="lazy" decoding="async" onerror="this.remove()">
                   <span class="video-facade-body">
                     <span class="video-play">${icon("play")}</span>
                     <span class="video-label">${e(c.hero.video.label)}</span>
