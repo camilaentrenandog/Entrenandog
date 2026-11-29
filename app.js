@@ -97,11 +97,7 @@
             ? `<div class="hero-video">
                 <button class="video-facade" type="button" data-video="${e(c.hero.video.id)}" aria-label="${e(c.hero.video.play)}">
                   <img class="video-poster" src="${e(c.hero.video.poster || `https://i.ytimg.com/vi/${c.hero.video.id}/maxresdefault.jpg`)}" width="1280" height="720" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-                  <span class="video-facade-body">
-                    <span class="video-play">${icon("play")}</span>
-                    <span class="video-label">${e(c.hero.video.label)}</span>
-                    <span class="video-hint">${e(c.hero.video.hint)}</span>
-                  </span>
+                  <span class="video-play">${icon("play")}</span>
                 </button>
               </div>`
             : `<div class="hero-video" role="img" aria-label="${e(c.hero.videoDescription)}"><div class="video-placeholder"><span class="video-play">${icon("play")}</span><p>${e(c.hero.videoLabel)}</p><span>${e(c.hero.videoHint)}</span></div><div class="video-baseline" aria-hidden="true"><span></span></div></div>`}
