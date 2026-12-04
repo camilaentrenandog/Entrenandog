@@ -335,13 +335,38 @@
     dialog.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click", () => dialog.close()));
     dialog.addEventListener("click",event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); } });
   });
-  // Pixel de Meta. Si no esta cargado (maqueta local), no hace nada.
-  const track = (event, params) => { if (typeof window.fbq === "function") window.fbq("track", event, params); };
-  const enroll = () => {
+  // Pixel de Meta. Si no esta cargado (maqueta local sin pixel), no hace nada.
+  let ultimoEvento = { clave: "", en: 0 };
+  const track = (nombre, params) => {
+    if (typeof window.fbq !== "function") return;
+    const clave = `${nombre}|${params.cta_location || ""}`;
+    const ahora = Date.now();
+    if (clave === ultimoEvento.clave && ahora - ultimoEvento.en < 1000) return; // doble clic
+    ultimoEvento = { clave, en: ahora };
+    const id = typeof window.ENTRENANDOG_EVENT_ID === "function" ? window.ENTRENANDOG_EVENT_ID(nombre.toLowerCase()) : "";
+    if (id) window.fbq("track", nombre, params, { eventID: id });
+    else window.fbq("track", nombre, params);
+  };
+  // De donde salio el clic: el id de la seccion, o su primera clase si no tiene.
+  const ctaLocation = elemento => {
+    const seccion = elemento && elemento.closest ? elemento.closest("section") : null;
+    return seccion ? (seccion.id || seccion.classList[0] || "sin-seccion") : "sin-seccion";
+  };
+  const ctaText = elemento => {
+    const principal = elemento && elemento.querySelector ? elemento.querySelector(".button-main") : null;
+    return String((principal || elemento || {}).textContent || "").replace(/\s+/g, " ").trim().slice(0, 100);
+  };
+  const enroll = event => {
+    const boton = event && event.currentTarget;
     if (!config.reviewMode && config.skoolUrl) {
       const target = new URL(config.skoolUrl);
       if (target.protocol === "https:" && (target.hostname === "skool.com" || target.hostname.endsWith(".skool.com"))) {
-        track("ViewContent", { content_name: "Skool - Metodo Kala", content_category: "skool" });
+        track("ViewContent", {
+          content_name: "Metodo Kala - cursos y comunidad",
+          content_category: "skool",
+          cta_location: ctaLocation(boton),
+          cta_text: ctaText(boton)
+        });
         window.open(target.href, "_blank", "noopener,noreferrer");
         return;
       }
