@@ -335,10 +335,16 @@
     dialog.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click", () => dialog.close()));
     dialog.addEventListener("click",event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); } });
   });
+  // Pixel de Meta. Si no esta cargado (maqueta local), no hace nada.
+  const track = (event, params) => { if (typeof window.fbq === "function") window.fbq("track", event, params); };
   const enroll = () => {
     if (!config.reviewMode && config.skoolUrl) {
       const target = new URL(config.skoolUrl);
-      if (target.protocol === "https:" && (target.hostname === "skool.com" || target.hostname.endsWith(".skool.com"))) { window.open(target.href, "_blank", "noopener,noreferrer"); return; }
+      if (target.protocol === "https:" && (target.hostname === "skool.com" || target.hostname.endsWith(".skool.com"))) {
+        track("ViewContent", { content_name: "Skool - Metodo Kala", content_category: "skool" });
+        window.open(target.href, "_blank", "noopener,noreferrer");
+        return;
+      }
     }
     document.getElementById("preview-dialog").showModal();
   };
